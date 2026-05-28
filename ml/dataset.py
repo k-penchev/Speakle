@@ -5,7 +5,7 @@ import numpy as np
 
 LABEL_NAMES = ["HELLO", "GOOD", "I_LOVE_YOU", "CALL_ME", "BYE", "REST"]
 FLEX_NAMES = ["thumb", "index", "middle", "ring", "pinky"]
-DATASET_PATH = Path("dataset.csv")
+DATASET_PATH = Path("data/dataset.csv")
 
 
 @dataclass(frozen=True)

@@ -34,7 +34,7 @@ def prepare_paths(directory):
         "model": directory / "speakle_mlp.npz",
         "metadata": directory / "metadata.json",
     }
-    shutil.copy(root / "dataset.csv", paths["dataset"])
+    shutil.copy(root / "data" / "dataset.csv", paths["dataset"])
     shutil.copy(root / "models" / "speakle_mlp.npz", paths["model"])
     shutil.copy(root / "models" / "metadata.json", paths["metadata"])
     return paths

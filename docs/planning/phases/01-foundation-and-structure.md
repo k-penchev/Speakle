@@ -10,8 +10,7 @@ Create the strict project structure and root project files without implementing 
 - Add root `README.md`
 - Add `requirements.txt`
 - Add placeholder package files only where imports require them
-- Keep `dataset.csv` unchanged
-- Keep `gestures.md` available
+- Keep `data/dataset.csv` unchanged
 - Keep the cleaned root focused on current planning and source files
 
 ## Out of Scope
@@ -60,8 +59,7 @@ arduino/
 
 ## Rules
 
-- Do not move `dataset.csv`
-- Do not modify `dataset.csv`
+- Do not modify `data/dataset.csv`
 - Do not create private `config.h` yet unless the user asks
 - Do not implement behavior prematurely
 
@@ -76,8 +74,7 @@ find . -maxdepth 4 -type d | sort
 Confirm:
 
 - All target directories exist
-- `dataset.csv` is unchanged
-- `gestures.md` is unchanged
+- `data/dataset.csv` is unchanged
 - `AGENTS.md` remains the source of truth
 
 ## Commit

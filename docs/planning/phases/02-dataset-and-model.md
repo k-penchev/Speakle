@@ -6,7 +6,7 @@ Build the dataset utilities and NumPy MLP pipeline.
 
 ## Scope
 
-- Validate `dataset.csv`
+- Validate `data/dataset.csv`
 - Load labels and flex values
 - Normalize flex values
 - Implement a small NumPy MLP

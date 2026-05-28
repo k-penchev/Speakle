@@ -82,7 +82,7 @@ What commit should close the phase?
 
 The project is done when:
 
-- The model trains from `dataset.csv`
+- The model trains from `data/dataset.csv`
 - The server loads the saved model
 - The ESP32 streams flex data to the server
 - The frontend shows live flex values, predictions, probabilities, and activations

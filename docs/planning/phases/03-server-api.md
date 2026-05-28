@@ -11,7 +11,7 @@ Build the Flask server that serves the frontend, receives ESP32 data, runs predi
 - Maintain live state
 - Accept live flex readings
 - Accept labeled collection samples
-- Append valid collection samples to `dataset.csv`
+- Append valid collection samples to `data/dataset.csv`
 - Provide retraining endpoint
 - Serve frontend files
 - Provide Server-Sent Events

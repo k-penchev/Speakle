@@ -27,7 +27,7 @@ The system must:
 
 - Read five flex sensors from an ESP32 glove
 - Send flex readings from ESP32 to a Python server over WiFi HTTP
-- Train and run a small NumPy MLP from `dataset.csv`
+- Train and run a small NumPy MLP from `data/dataset.csv`
 - Serve a browser UI for live visualization
 - Show live flex values, prediction, probabilities, and model activations
 - Support collection of labeled samples from the ESP32
@@ -75,7 +75,7 @@ IMU support must remain present in the Arduino project structure, but prediction
 
 ## Dataset Contract
 
-`dataset.csv` has no header.
+`data/dataset.csv` has no header.
 
 Format:
 
@@ -99,7 +99,7 @@ Rules:
 - Do not reorder labels
 - Do not rename labels
 - Do not remove `REST`
-- Do not add headers to `dataset.csv`
+- Do not add headers to `data/dataset.csv`
 - Do not modify dataset rows unless the user explicitly asks for dataset work
 - Validate malformed rows before training
 
@@ -111,8 +111,8 @@ The implementation should converge on this structure:
 Speakle/
   AGENTS.md
   README.md
-  dataset.csv
-  gestures.md
+  data/
+    dataset.csv
   requirements.txt
   docs/
     planning/

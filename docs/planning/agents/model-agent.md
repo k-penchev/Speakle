@@ -6,7 +6,7 @@ Own dataset validation, preprocessing, NumPy MLP training, model persistence, an
 
 ## Responsibilities
 
-- Validate `dataset.csv`
+- Validate `data/dataset.csv`
 - Preserve label mapping
 - Load flex values in the canonical order
 - Normalize training and live inputs consistently
@@ -17,7 +17,7 @@ Own dataset validation, preprocessing, NumPy MLP training, model persistence, an
 ## Inputs
 
 ```text
-dataset.csv
+data/dataset.csv
 docs/planning/phases/02-dataset-and-model.md
 AGENTS.md
 ```
