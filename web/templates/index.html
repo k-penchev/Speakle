@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Speakle</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>Speakle</h1>
+        <p id="updatedAt">Waiting for glove data</p>
+      </div>
+      <div class="status" id="connectionStatus">
+        <span class="status-dot"></span>
+        <span id="connectionText">Offline</span>
+      </div>
+    </header>
+
+    <section class="grid">
+      <article class="panel prediction-panel">
+        <div class="panel-head">
+          <h2>Current Gesture</h2>
+          <span id="idleBadge" class="badge">Idle</span>
+        </div>
+        <div id="gestureName" class="gesture">REST</div>
+        <div class="confidence-row">
+          <span>Confidence</span>
+          <strong id="confidenceValue">0%</strong>
+        </div>
+        <div class="meter">
+          <div id="confidenceBar" class="meter-fill"></div>
+        </div>
+      </article>
+
+      <article class="panel flex-panel">
+        <div class="panel-head">
+          <h2>Flex Sensors</h2>
+        </div>
+        <div id="flexBars" class="bar-list"></div>
+      </article>
+
+      <article class="panel probability-panel">
+        <div class="panel-head">
+          <h2>Probabilities</h2>
+        </div>
+        <div id="probabilityBars" class="bar-list"></div>
+      </article>
+
+      <article class="panel mlp-panel">
+        <div class="panel-head">
+          <h2>MLP Activations</h2>
+        </div>
+        <div id="mlpView" class="mlp-view"></div>
+      </article>
+
+      <article class="panel timeline-panel">
+        <div class="panel-head">
+          <h2>Timeline</h2>
+        </div>
+        <div id="timeline" class="timeline"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/api.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/charts.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/mlp_view.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>

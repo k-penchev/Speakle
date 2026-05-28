@@ -1,0 +1,377 @@
+:root {
+  color-scheme: light;
+  --bg: rgb(246, 247, 242);
+  --surface: rgb(255, 255, 252);
+  --surface-strong: rgb(239, 242, 232);
+  --text: rgb(30, 38, 39);
+  --muted: rgb(102, 112, 112);
+  --line: rgb(212, 218, 209);
+  --accent: rgb(16, 123, 113);
+  --accent-strong: rgb(11, 91, 90);
+  --warn: rgb(187, 85, 48);
+  --yellow: rgb(222, 164, 66);
+  --blue: rgb(69, 111, 178);
+  --shadow: 0 18px 45px rgba(31, 40, 38, 0.09);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 28px;
+  line-height: 1.1;
+  font-weight: 760;
+}
+
+h2 {
+  font-size: 13px;
+  line-height: 1.2;
+  font-weight: 720;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.topbar p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.status {
+  min-width: 116px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--warn);
+}
+
+.status.online .status-dot {
+  background: var(--accent);
+}
+
+.status.polling .status-dot {
+  background: var(--yellow);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.85fr) minmax(320px, 1fr) minmax(320px, 1fr);
+  grid-template-areas:
+    "prediction flex probability"
+    "mlp mlp timeline";
+  gap: 14px;
+}
+
+.panel {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+.prediction-panel {
+  grid-area: prediction;
+}
+
+.flex-panel {
+  grid-area: flex;
+}
+
+.probability-panel {
+  grid-area: probability;
+}
+
+.mlp-panel {
+  grid-area: mlp;
+}
+
+.timeline-panel {
+  grid-area: timeline;
+}
+
+.panel-head {
+  min-height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.badge {
+  min-width: 54px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 9px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--surface-strong);
+}
+
+.badge.active {
+  color: white;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.gesture {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  word-break: break-word;
+  font-size: 38px;
+  line-height: 1;
+  font-weight: 820;
+  letter-spacing: 0;
+}
+
+.confidence-row,
+.bar-meta,
+.timeline-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.confidence-row {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.meter,
+.bar-track {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(230, 235, 226);
+}
+
+.meter {
+  height: 12px;
+  margin-top: 9px;
+}
+
+.meter-fill,
+.bar-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 180ms ease;
+}
+
+.bar-list {
+  display: grid;
+  gap: 10px;
+}
+
+.bar-item {
+  min-width: 0;
+}
+
+.bar-meta {
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.bar-name {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.bar-value {
+  min-width: 58px;
+  text-align: right;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.bar-track {
+  height: 9px;
+}
+
+.probability-panel .bar-fill {
+  background: var(--blue);
+}
+
+.probability-panel .bar-item.is-top .bar-fill {
+  background: var(--accent);
+}
+
+.mlp-view {
+  min-height: 250px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(62px, 1fr));
+  gap: 20px;
+  align-items: center;
+}
+
+.mlp-layer {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.node {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-strong);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+
+.node.positive {
+  background: var(--accent);
+  border-color: var(--accent-strong);
+}
+
+.node.negative {
+  background: var(--warn);
+  border-color: rgb(152, 66, 38);
+}
+
+.node.output {
+  width: 30px;
+  height: 30px;
+}
+
+.timeline {
+  min-height: 250px;
+  display: grid;
+  align-content: start;
+  gap: 9px;
+}
+
+.timeline-row {
+  min-height: 38px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+  font-size: 13px;
+}
+
+.timeline-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.timeline-name {
+  font-weight: 700;
+}
+
+.timeline-meta {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 920px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "prediction flex"
+      "probability probability"
+      "mlp timeline";
+  }
+}
+
+@media (max-width: 680px) {
+  .shell {
+    width: min(100% - 20px, 1180px);
+    padding: 14px 0;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .status {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 0 12px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "prediction"
+      "flex"
+      "probability"
+      "mlp"
+      "timeline";
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  .gesture {
+    min-height: 54px;
+    font-size: 30px;
+  }
+
+  .mlp-view {
+    min-height: 210px;
+    gap: 12px;
+  }
+
+  .node {
+    width: 28px;
+    height: 28px;
+  }
+}
