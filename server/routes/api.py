@@ -3,6 +3,7 @@ import time
 
 from flask import Blueprint, Response, jsonify, request, stream_with_context
 
+from ml.dataset import DatasetError
 from server.services.predictor import PayloadError, parse_flex
 from server.services.training import append_sample, train_from_dataset
 
@@ -42,8 +43,11 @@ def create_api_blueprint(live_state, predictor, config):
 
     @blueprint.post("/api/retrain")
     def retrain():
-        result = train_from_dataset(config.DATASET_PATH, config.MODEL_PATH, config.METADATA_PATH)
-        predictor.reload()
+        try:
+            result = train_from_dataset(config.DATASET_PATH, config.MODEL_PATH, config.METADATA_PATH)
+            predictor.reload()
+        except DatasetError as error:
+            return error_response(error)
         return jsonify({"ok": True, "result": result})
 
     return blueprint
@@ -56,5 +60,5 @@ def event_stream(live_state):
         time.sleep(1)
 
 
-def error_response(error):
-    return jsonify({"ok": False, "error": str(error)}), 400
+def error_response(error, status=400):
+    return jsonify({"ok": False, "error": str(error)}), status

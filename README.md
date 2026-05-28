@@ -147,6 +147,12 @@ Read current state:
 curl -sS http://127.0.0.1:5000/api/state
 ```
 
+Run the local API smoke checks without changing tracked data:
+
+```text
+python -m server.smoke
+```
+
 Representative samples from the current dataset:
 
 ```text
@@ -177,6 +183,8 @@ const char* SERVER_BASE_URL = "http://192.168.1.100:5000";
 
 Keep `config.h` local because it contains private WiFi credentials.
 
+Local firmware `config.h` files are ignored by Git.
+
 ## Firmware Build And Upload
 
 Compile the streaming sketch:
@@ -206,6 +214,12 @@ arduino-cli upload -p /dev/ttyUSB0 --fqbn esp32:esp32:esp32 arduino/collect
 The streaming sketch posts flex-only live data to `/api/data`.
 
 The collection sketch reads serial commands `0` through `5`, captures one sample, and posts it to `/api/collect`.
+
+## Artifact Policy
+
+`models/speakle_mlp.npz` and `models/metadata.json` are committed so the Flask server can start immediately after setup.
+
+Run `python -m ml.train` after intentional dataset changes and commit the updated artifacts with that dataset change.
 
 ## Integration Loop
 

@@ -41,6 +41,8 @@ def parse_label(payload):
         raise PayloadError("expected JSON object")
     if "label" not in payload:
         raise PayloadError("missing label")
+    if isinstance(payload["label"], bool):
+        raise PayloadError("label must be an integer")
     try:
         label = int(payload["label"])
     except (TypeError, ValueError) as error:
