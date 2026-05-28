@@ -221,6 +221,12 @@ The collection sketch reads serial commands `0` through `5`, captures one sample
 
 Run `python -m ml.train` after intentional dataset changes and commit the updated artifacts with that dataset change.
 
+## Legacy Cleanup
+
+The old `implementation-phases/` planning folder is obsolete. Use `docs/planning/` for active implementation guidance.
+
+The old root-level `collect.ino` sketch is obsolete. Firmware belongs under `arduino/glove_stream/` and `arduino/collect/`.
+
 ## Integration Loop
 
 1. Run `python -m ml.validate_dataset`
