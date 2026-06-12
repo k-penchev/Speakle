@@ -7,6 +7,7 @@
     elements.connectionStatus = document.getElementById("connectionStatus");
     elements.connectionText = document.getElementById("connectionText");
     elements.updatedAt = document.getElementById("updatedAt");
+    elements.predictionPanel = document.getElementById("predictionPanel");
     elements.gestureName = document.getElementById("gestureName");
     elements.idleBadge = document.getElementById("idleBadge");
     elements.confidenceValue = document.getElementById("confidenceValue");
@@ -27,6 +28,7 @@
     var idle = name === "REST";
 
     elements.gestureName.textContent = idle ? "REST" : name.replaceAll("_", " ");
+    elements.predictionPanel.classList.toggle("is-active", !idle);
     elements.idleBadge.textContent = idle ? "Idle" : "Active";
     elements.idleBadge.classList.toggle("active", !idle);
     elements.confidenceValue.textContent = window.SpeakleCharts.formatPercent(confidence);
