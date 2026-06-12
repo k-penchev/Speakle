@@ -1,10 +1,12 @@
 # Speakle
 
-Speakle is an ESP32 glove project that recognizes a small set of static hand gestures from five flex sensors.
+Speakle is an ESP32 glove that recognizes a small set of static hand gestures from five flex sensors.
 
-The glove streams finger bend values over WiFi to a Python Flask server. The server runs a compact NumPy MLP, stores the latest prediction state, and serves a browser dashboard with live flex values, class probabilities, and model activations.
+The ESP32 sends flex readings to a Flask server over WiFi. The server runs a small NumPy MLP, keeps the latest prediction state, and serves a browser dashboard for live flex values, probabilities, and model activations.
 
-## What It Recognizes
+The IMU scaffolding remains in the firmware, but gesture prediction currently uses only flex sensor values.
+
+## Gestures
 
 ```text
 0 = HELLO
@@ -24,33 +26,60 @@ data/       training dataset
 ml/         dataset validation, scaling, MLP training, model loading
 models/     saved model artifacts
 server/     Flask app, API routes, live state, smoke checks
-web/        dashboard template, styles, and browser JavaScript
+web/        browser dashboard
 arduino/    ESP32 streaming and collection sketches
-docs/       implementation planning and agent guidance
+docs/       planning and agent guidance
 ```
 
-The dataset lives at `data/dataset.csv` and has no header:
+## Dataset
+
+The dataset is `data/dataset.csv`.
+
+It has no header. Each row uses this order:
 
 ```text
 label,thumb,index,middle,ring,pinky
 ```
 
-## Start The Project
+Do not reorder labels or sensor columns. The model expects exactly five flex values and six output classes.
 
-Install Python dependencies:
+## Setup
+
+Create and activate a virtual environment if you want an isolated Python install:
+
+```text
+python -m venv .venv
+source .venv/bin/activate
+```
+
+Install dependencies:
 
 ```text
 python -m pip install -r requirements.txt
 ```
 
-Validate the dataset and train the model:
+Validate the dataset:
 
 ```text
 python -m ml.validate_dataset
+```
+
+Train the model:
+
+```text
 python -m ml.train
 ```
 
-Start the Flask server:
+The trained artifacts are saved in `models/`:
+
+```text
+models/speakle_mlp.npz
+models/metadata.json
+```
+
+## Run The Server
+
+Start Flask:
 
 ```text
 python -m server.app
@@ -62,29 +91,137 @@ Open the dashboard:
 http://127.0.0.1:5000/
 ```
 
-Run the local API smoke check:
+The server listens on `0.0.0.0:5000` by default so an ESP32 on the same network can post to it.
+
+You can override paths and host settings with environment variables:
+
+```text
+SPEAKLE_DATASET_PATH
+SPEAKLE_MODEL_PATH
+SPEAKLE_METADATA_PATH
+SPEAKLE_HOST
+SPEAKLE_PORT
+```
+
+## API
+
+Read the latest state:
+
+```text
+GET /api/state
+```
+
+Stream live state with Server-Sent Events:
+
+```text
+GET /api/events
+```
+
+Post live flex data:
+
+```text
+POST /api/data
+```
+
+Preferred JSON:
+
+```json
+{
+  "thumb": 1234,
+  "index": 1234,
+  "middle": 1234,
+  "ring": 1234,
+  "pinky": 1234
+}
+```
+
+Accepted alternate JSON:
+
+```json
+{
+  "flex": [1234, 1234, 1234, 1234, 1234]
+}
+```
+
+Collect a labeled sample:
+
+```text
+POST /api/collect
+```
+
+```json
+{
+  "label": 5,
+  "flex": [1234, 1234, 1234, 1234, 1234]
+}
+```
+
+Retrain from the current dataset:
+
+```text
+POST /api/retrain
+```
+
+Compatibility endpoints are also available:
+
+```text
+POST /data
+POST /collect
+```
+
+## Quick API Checks
+
+Post a sample reading:
+
+```text
+curl -sS -X POST http://127.0.0.1:5000/api/data \
+  -H "Content-Type: application/json" \
+  -d '{"thumb":543,"index":1306,"middle":1487,"ring":1472,"pinky":1590}'
+```
+
+Post a collection sample:
+
+```text
+curl -sS -X POST http://127.0.0.1:5000/api/collect \
+  -H "Content-Type: application/json" \
+  -d '{"label":5,"flex":[1267,1295,1417,1498,1648]}'
+```
+
+Run the smoke check:
 
 ```text
 python -m server.smoke
 ```
 
-## ESP32 Firmware
+The smoke check uses temporary copies of the dataset and model artifacts, so it does not append to your real dataset.
 
-There are two sketches:
+## Firmware
+
+There are two ESP32 sketches:
 
 ```text
 arduino/glove_stream/   streams live flex data to /api/data
-arduino/collect/        captures labeled samples for /api/collect
+arduino/collect/        sends labeled samples to /api/collect
 ```
 
-Copy the example config for the sketch you want to upload, then edit the local `config.h` with your WiFi and server URL:
+Create local config files from the examples:
 
 ```text
 cp arduino/glove_stream/config.example.h arduino/glove_stream/config.h
 cp arduino/collect/config.example.h arduino/collect/config.h
 ```
 
-Local `config.h` files are ignored by Git because they contain private credentials.
+Edit each `config.h` with your WiFi credentials and server URL:
+
+```text
+const char* WIFI_SSID = "your-ssid";
+const char* WIFI_PASSWORD = "your-password";
+const char* SERVER_BASE_URL = "http://192.168.1.100:5000";
+```
+
+Use your computer's LAN IP address in `SERVER_BASE_URL`, not `127.0.0.1`, when the ESP32 is connecting over WiFi.
+
+Local `config.h` files are ignored by Git.
 
 Compile with Arduino CLI:
 
@@ -95,8 +232,34 @@ arduino-cli compile --fqbn esp32:esp32:esp32 arduino/collect
 
 Upload with the same FQBN and your board port.
 
+The streaming sketch posts this live shape:
+
+```json
+{
+  "thumb": 1234,
+  "index": 1234,
+  "middle": 1234,
+  "ring": 1234,
+  "pinky": 1234
+}
+```
+
+The collection sketch accepts serial commands `0` through `5`, reads one flex sample, and posts the selected label with the flex array.
+
+## Validation
+
+Before handing off changes, run:
+
+```text
+python -m ml.validate_dataset
+python -m ml.train
+python -m server.smoke
+```
+
+For firmware changes, also compile both sketches with Arduino CLI.
+
 ## Notes
 
-The model uses only the five flex sensors. IMU scaffolding remains in the firmware, but IMU values are not sent to the prediction API.
+Saved model artifacts are committed so the server can run immediately after setup.
 
-Saved model artifacts are committed in `models/` so the server can run immediately after setup. Retrain and commit updated artifacts after intentional dataset changes.
+Only retrain and commit new artifacts after intentional dataset changes.
